@@ -3,9 +3,13 @@
   "year": "2021",
   "text": "A close-up study of layered construction materials.",
   "cover": "WorkPages/Construction/construction-detail-20210616.jpg",
+  "coverPreview": "web-images/7b03511eaa8d6bbe-640.webp",
   "images": [
     {
       "url": "WorkPages/Construction/construction-detail-20210616.jpg",
+      "preview": "web-images/7b03511eaa8d6bbe-1920.webp",
+      "width": 1920,
+      "height": 3413,
       "name": "Construction — construction detail 20210616"
     }
   ]

@@ -2,7 +2,7 @@
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('reveal-enabled')) return;
-  const duration = 1000 + Math.random() * 200;
+  const duration = 200;
   document.querySelectorAll('.portfolio-home .reference-tile > img').forEach(image => {
     const tile = image.parentElement;
     const direction = Math.floor(Math.random() * 4);

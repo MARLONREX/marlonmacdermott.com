@@ -11,6 +11,8 @@ const categories = new Map([
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = value => value.replace(/[&<>"']/g, character => entities[character]);
 const imageExtension = /\.(jpe?g|png|webp|gif|avif)$/i;
+const previews = JSON.parse(await readFile('web-images/manifest.json', 'utf8'));
+const previewFor = url => previews[url] || previews[decodeURIComponent(url)];
 
 async function readProject(directory) {
   const folder = join('WorkPages', directory);
@@ -40,6 +42,7 @@ async function readProject(directory) {
   const url = file => ['WorkPages', directory, file].map(encodeURIComponent).join('/');
   const images = photos.map(file => ({
     url: url(file),
+    ...(previewFor(url(file)) ? { preview: previewFor(url(file))[1][0], width: previewFor(url(file))[1][1], height: previewFor(url(file))[1][2] } : {}),
     name: title + ' — ' + file.replace(imageExtension, '').replace(/^\d+[- _]*/, '').replace(/[-_]/g, ' '),
   }));
   return { directory, title, year, category, description, images, cover: url(coverFile) };
@@ -68,7 +71,8 @@ for (const project of projects) {
   const { directory, title, year, category, description, images, cover } = project;
   const href = 'project.html?project=' + encodeURIComponent(directory);
   const label = escapeHtml(title);
-  const image = '<img src="' + escapeHtml(cover) + '" alt="' + label + ' cover">';
+  const coverPreview = previewFor(cover)?.[0][0] || cover;
+  const image = '<img src="' + escapeHtml(coverPreview) + '" loading="lazy" decoding="async" alt="' + label + ' cover">';
   const galleryTiles = directory === 'Apollo' ? apolloTiles : tiles;
   galleryTiles.push('<a class="reference-tile" data-category="' + categories.get(category) +
     '" href="' + escapeHtml(href) + '">' + image + '<span class="tile-details"><span class="tile-title">' + label +
@@ -76,7 +80,7 @@ for (const project of projects) {
     '</span><span class="tile-year">' + year + '</span></span></a>');
   cards.push('<a class="project-card" href="' + escapeHtml(href) + '">' + image +
     '<span class="card-label"><strong>' + label + '</strong></span></a>');
-  await writeFile(join('project-data', directory + '.json'), JSON.stringify({ title, year, text: description, cover, images }, null, 2) + '\n');
+  await writeFile(join('project-data', directory + '.json'), JSON.stringify({ title, year, text: description, cover, coverPreview, images }, null, 2) + '\n');
 }
 await insertCards('index.html', tiles);
 await insertCards('index.html', apolloTiles, 'Apollo tile');

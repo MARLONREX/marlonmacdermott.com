@@ -85,7 +85,7 @@ async function loadFolderCover(tile) {
     const response = await fetch(`project-data/${encodeURIComponent(projectName)}.json`, { cache:'no-store' });
     if (!response.ok) return;
     const project = await response.json();
-    const cover = project.cover || project.images[0]?.url;
+    const cover = project.coverPreview || project.cover || project.images[0]?.preview || project.images[0]?.url;
     if (!cover) return;
 
     let image = tile.querySelector('img');

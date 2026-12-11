@@ -3,45 +3,76 @@
   "year": "2024",
   "text": "Designed by Victor Pasmore and completed in 1969, the Apollo Pavilion in Peterlee is a reinforced concrete sculpture and bridge. Its interlocking blocks connect the geometry of the estate’s curving roads and box-shaped houses. As you move around it, the concrete forms seem to rotate and shift, changing the shape you see from each new angle.",
   "cover": "WorkPages/Apollo/01-covered-passage.jpg",
+  "coverPreview": "web-images/a92815e878bb0e52-640.webp",
   "images": [
     {
       "url": "WorkPages/Apollo/01-covered-passage.jpg",
+      "preview": "web-images/a92815e878bb0e52-1920.webp",
+      "width": 1920,
+      "height": 2560,
       "name": "Apollo — covered passage"
     },
     {
       "url": "WorkPages/Apollo/02-concrete-detail.jpg",
+      "preview": "web-images/4d8ea9501671cfe3-1920.webp",
+      "width": 1920,
+      "height": 1440,
       "name": "Apollo — concrete detail"
     },
     {
       "url": "WorkPages/Apollo/03-pavilion-and-bridge.jpg",
+      "preview": "web-images/ed0beae40442a539-1920.webp",
+      "width": 1920,
+      "height": 865,
       "name": "Apollo — pavilion and bridge"
     },
     {
       "url": "WorkPages/Apollo/04-brick-pier.jpg",
+      "preview": "web-images/d8b90b743a44f26f-1920.webp",
+      "width": 1920,
+      "height": 1440,
       "name": "Apollo — brick pier"
     },
     {
       "url": "WorkPages/Apollo/05-concrete-column.jpg",
+      "preview": "web-images/7a2cebed7b7f7994-1920.webp",
+      "width": 883,
+      "height": 1960,
       "name": "Apollo — concrete column"
     },
     {
       "url": "WorkPages/Apollo/06-cantilever.jpg",
+      "preview": "web-images/214f2b4b9cbee56a-1920.webp",
+      "width": 908,
+      "height": 2016,
       "name": "Apollo — cantilever"
     },
     {
       "url": "WorkPages/Apollo/08-pavilion-silhouette.jpg",
+      "preview": "web-images/b4c1a5427b92aa30-1920.webp",
+      "width": 1920,
+      "height": 865,
       "name": "Apollo — pavilion silhouette"
     },
     {
       "url": "WorkPages/Apollo/09-brickwork-detail.jpg",
+      "preview": "web-images/4b868de5d2c665af-1920.webp",
+      "width": 908,
+      "height": 2016,
       "name": "Apollo — brickwork detail"
     },
     {
       "url": "WorkPages/Apollo/10-concrete-and-shadow.jpg",
+      "preview": "web-images/4cfaeba406a8f20c-1920.webp",
+      "width": 908,
+      "height": 2016,
       "name": "Apollo — concrete and shadow"
     },
     {
       "url": "WorkPages/Apollo/11-sunset-at-the-pavilion.jpg",
+      "preview": "web-images/a7be597d23fc661f-1920.webp",
+      "width": 1920,
+      "height": 865,
       "name": "Apollo — sunset at the pavilion"
     }
   ]

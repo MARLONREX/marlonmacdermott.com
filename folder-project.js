@@ -46,9 +46,11 @@ async function loadFolderProject() {
       project.images.forEach(image => {
         const figure = document.createElement('figure');
         const element = document.createElement('img');
-        element.src = image.url;
+        element.src = image.preview || image.url;
+        element.decoding = 'async';
+        if (image.width && image.height) { element.width = image.width; element.height = image.height; }
         element.alt = image.name.replaceAll('-', ' ').replaceAll('_', ' ');
-        element.loading = 'lazy';
+        element.loading = imagesElement.childElementCount === 0 ? 'eager' : 'lazy';
         const link = document.createElement('a');
         link.href = image.url;
         link.appendChild(element);
